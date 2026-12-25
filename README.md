@@ -2,7 +2,7 @@
 
 > PU 口袋校园（第二课堂）活动筛选与报名助手：纯前端单文件网页 + 轻量 Android 客户端。
 
-**GitHub 仓库：<https://github.com/Eric13230011/pu-plus-plus>**
+**GitHub 仓库：<https://github.com/Eric13230011/pu-plus-plus>** · **下载安装包 / 更新说明：[Releases](https://github.com/Eric13230011/pu-plus-plus/releases)**
 
 **本项目是非官方开源项目，与 PU 口袋校园官方（苏州天宫数字科技有限公司）无关。** 数据来自 PU 官方公开接口，仅供学习交流和个人使用；请遵守官方用户协议，请勿用于自动抢名额、自动签到、模拟定位、短信轰炸等违规用途。官方接口随时可能调整，项目可能随时停止维护或不可用。
 

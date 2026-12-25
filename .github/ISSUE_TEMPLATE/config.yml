@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用指南与部署文档
+    url: https://github.com/Eric13230011/pu-plus-plus#readme
+    about: 先看 README 与 DEPLOY.md
+  - name: 在线网页版
+    url: https://nuist-pu-2026-11.pages.dev/
+    about: 作者部署的网页版实例

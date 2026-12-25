@@ -1,0 +1,63 @@
+name: 问题反馈
+description: 网页版或 Android 客户端出现 bug、报错、显示异常
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索现有 Issue，避免重复。
+        **请勿粘贴学号、密码、token 或带 `?token=` 的链接。**
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 使用的版本
+      options:
+        - 网页版
+        - Android 客户端（公开版）
+        - 自行部署的版本
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本号
+      description: 网页版可在「我」面板或页脚查看；Android 在「我」面板显示「Android 版 vX」
+      placeholder: 例如网页 v37 / Android 1.0.9
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 发生了什么？你期望的结果是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. 看到……
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 设备与系统 / 浏览器
+      placeholder: 例如 Windows 11 + Edge 131；Android 14 + 小米 14
+  - type: textarea
+    id: logs
+    attributes:
+      label: 诊断信息或报错截图（可选）
+      description: 网页版可在「我 → 诊断信息」导出本机日志（不含 token、密码和查询串）；上传前请确认已抹掉个人信息
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过现有 Issue，没有重复反馈
+          required: true
+        - label: 内容中不含学号、密码、token 等敏感信息
+          required: true

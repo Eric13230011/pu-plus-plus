@@ -1,0 +1,40 @@
+name: 使用问题
+description: 使用、部署或构建过程中遇到疑问
+title: "[Question] "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提问前请先看 README、DEPLOY.md 和页面内的「使用指南」。
+        **请勿粘贴学号、密码、token 或带 `?token=` 的链接。**
+  - type: dropdown
+    id: topic
+    attributes:
+      label: 问题类型
+      options:
+        - 网页版使用
+        - Android 客户端使用
+        - 自行部署（Cloudflare Pages / 其他）
+        - 自行构建 Android 客户端
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 问题描述
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已经尝试过什么（可选）
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 内容中不含学号、密码、token 等敏感信息
+          required: true
