@@ -69,6 +69,16 @@ npx wrangler pages dev --port 8788 --ip 127.0.0.1 --persist-to .build/wrangler-s
 - `pu-tool/app/` 与 `*.apk` 已被 `.gitignore` 忽略，发布产物不入库；也可以把 APK 放到 GitHub Releases 再更新 `latest.json` 的 `apkUrl`。
 - **签名密钥：** `android/pufinder-release.jks` 和 `android/keystore.properties` 必须长期备份并保密；所有版本必须用同一把密钥签名，否则老用户无法覆盖安装。密钥丢失后只能换包名或让用户卸载重装。
 
+### 团队版 Android（`android-team/`，当前 3.0.2 / 57）
+
+1. 在 `android-team/VERSIONS.md` 占号，改 `build.py` 顶部 `VERSION_CODE` / `VERSION_NAME` / `NOTES`（`VERSION_NAME` 必须正好 5 个字符）
+2. 配置环境变量 `PU_JDK`、`PU_KS`、`PU_KS_PASS`、`PU_KS_ALIAS`（可选 `PU_CERT_SHA256`），按 `android-team/README.md` 准备好 `android-team/tools/` 下的 SDK 工具
+3. 在 `android-team/` 下运行 `.\build-team.ps1`（或 `python build.py`），产物在 `android-team/out/release/`：`PU++_v<版本>.apk`、`latest.json`、`index.html`
+4. 把 APK 和 `latest.json` 上传到站点 `pu/` 目录，`index.html` 覆盖站点根页，再重新执行 Pages 部署
+5. 真机确认顶部更新横幅 / 「我 → 检查更新」能下载、SHA-256 校验通过并覆盖安装
+
+> `android-team/keystore/`、`android-team/tools/`、`android-team/build/`、`android-team/out/` 均被 `.gitignore` 忽略；不要提交签名库、口令或 SDK 二进制。
+
 ## 四、验收清单
 
 - 登录卡片正常显示，没有白屏

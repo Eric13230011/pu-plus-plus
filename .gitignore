@@ -9,6 +9,7 @@ pu-tool-site.zip
 pu-tool/app/
 pu-tool/pu/
 *.apk
+!android-team/base/PU++_v2.9.5.apk
 
 # Android 构建产物与签名（严禁提交私钥、口令）
 android/build/
@@ -22,9 +23,15 @@ android/*.ks
 *.keystore
 keystore*.properties
 
+# 团队版 Android：构建产物、签名库、Android SDK 工具（请自备，不入库）
+android-team/build/
+android-team/out/
+android-team/keystore/
+android-team/keystore.properties
+android-team/tools/
+
 # 本地资料、参考资料与内部目录
 _tools/
 _incoming/
 _probe/
 _ref/
-android-team/

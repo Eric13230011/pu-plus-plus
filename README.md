@@ -1,10 +1,10 @@
 # PU++
 
-> PU 口袋校园（第二课堂）活动筛选与报名助手：纯前端单文件网页 + 轻量 Android 客户端。
+> PU 口袋校园（第二课堂）活动筛选与报名助手：纯前端单文件网页 + Android 客户端（团队版原生模块 + 公开轻量版）。
 
 **GitHub 仓库：<https://github.com/Eric13230011/pu-plus-plus>** · **下载安装包 / 更新说明：[Releases](https://github.com/Eric13230011/pu-plus-plus/releases)**
 
-**本项目是非官方开源项目，与 PU 口袋校园官方（苏州天宫数字科技有限公司）无关。** 数据来自 PU 官方公开接口，仅供学习交流和个人使用；请遵守官方用户协议，请勿用于自动抢名额、自动签到、模拟定位、短信轰炸等违规用途。官方接口随时可能调整，项目可能随时停止维护或不可用。
+**本项目是非官方开源项目，与 PU 口袋校园官方（苏州天宫数字科技有限公司）无关。** 数据来自 PU 官方公开接口，仅供学习交流和个人使用；请遵守官方用户协议与当地法律法规。团队版 Android 包含定位签到、自动签到、模拟定位、短信等原生功能，相关代码仅供学习交流，请勿用于违反 PU 用户协议或学校规定的场景，使用风险由使用者自行承担。官方接口随时可能调整，项目可能随时停止维护或不可用。
 
 ## 功能
 
@@ -15,7 +15,7 @@
 - 报名 / 取消报名（含取消审核原因）、我的报名、动态签到二维码（本地按原生 PU 规则生成）
 - 个人统计：已获学时、学时构成、诚信值
 - 首页概览条、卡片/时间轴视图、自动/浅色/深色主题、隐藏活动、新手引导、使用指南、诊断信息导出
-- Android 客户端：WebView 外壳，应用内检查更新与覆盖安装、CSV 导出、首次启动隐私说明；只申请联网和「安装未知应用」两个权限
+- Android 客户端（团队版，v3.0.2，主推）：WebView 外壳 + 原生模块（定位签到、地图选点、自动签到、模拟定位、短信、开机自启、应用内检查更新与匿名客户端统计）；另有公开轻量版 1.0.9（`android/`，仅 WebView 外壳 + 应用内更新，两个权限）
 - 可选的客户端统计后台（Cloudflare Pages Functions + D1）：`/api/track` 匿名统计上报与 `admin.html` 管理页（普通网页版与公开 Android 客户端不上报）
 
 ## 目录结构
@@ -31,7 +31,8 @@
 | `wrangler.toml` | Pages / D1 配置模板（部署前改成你自己的项目名和 `database_id`） |
 | `stats-schema.sql` | D1 统计表结构 |
 | `serve.js`、`start.bat` | 本地静态服务器（Bun，默认端口 8787） |
-| `android/` | 公开轻量 Android 客户端完整源码与构建脚本 |
+| `android-team/` | 团队版 Android 原生工程（注入脚本、原生模块 Java 源码、基准 APK、构建与校验脚本） |
+| `android/` | 公开轻量 Android 客户端源码与构建脚本（1.0.9） |
 | `DEPLOY.md` | 部署与发布步骤 |
 
 ## 本地运行
@@ -60,10 +61,23 @@ npx wrangler pages secret put ADMIN_PASSWORD --project-name=<你的项目名>
 - `pu-tool/index.html`：页脚/使用指南中的部署地址、下载弹窗默认地址、`TEAM_UPDATE_JSON` 等
 - `android/app/src/app/pufinder/tool/MainActivity.java` 的 `HOST`
 - `android/app/src/app/pufinder/tool/AppUpdater.java` 的 `MANIFEST` / `HOST`
+- `android-team/build.py` 的 `APK_BASE`（可用环境变量 `PU_APK_BASE` 覆盖）
 
 ## Android 客户端
 
-源码在 `android/`，包名 `app.pufinder.tool`，最低 Android 7.0（API 24），只申请 `INTERNET` 和 `REQUEST_INSTALL_PACKAGES` 两个权限。
+包名 `app.pufinder.tool`，最低 Android 7.0（API 24）。仓库里包含两个版本：
+
+### 团队版（主推，v3.0.2 / versionCode 57）
+
+- 源码在 `android-team/`：在 WebView 外壳基础上带原生模块（定位签到、地图选点、自动签到、模拟定位、短信、开机自启、应用内检查更新与匿名客户端统计），共 13 项权限。
+- 构建方法、签名配置和版本规则见 [android-team/README.md](android-team/README.md)。基准包 `android-team/base/PU++_v2.9.5.apk` 已做脱敏（旧 Mapbox token 已清空）；Android SDK 工具与签名库需自备，不入库。
+- 公开发布包：`PU++_v3.0.2.apk`（见 [Releases](https://github.com/Eric13230011/pu-plus-plus/releases)）。
+
+> 提醒：团队版包含自动签到、模拟定位、短信等原生功能，可能违反 PU 用户协议或学校规定；使用和二次分发前请自行评估风险，遵守当地法律与平台规则。
+
+### 公开轻量版（1.0.9）
+
+源码在 `android/`，只申请 `INTERNET` 和 `REQUEST_INSTALL_PACKAGES` 两个权限。
 
 构建环境（Windows PowerShell）：
 - JDK 17：放到 `.build/jdk-17.0.2`（或在 `build-apk.ps1` 顶部改路径）
@@ -103,6 +117,7 @@ npx wrangler pages secret put ADMIN_PASSWORD --project-name=<你的项目名>
 ## 第三方组件
 
 - [qrcodejs](https://github.com/davidshimjs/qrcodejs)（MIT License，内嵌在 `pu-tool/index.html` 中）
+- 团队版地图页可选加载 [Mapbox GL JS](https://www.mapbox.com/)（需自备 Mapbox token，默认关闭并使用高德公开瓦片底图；使用需遵守对应服务条款）
 - 接口结构参考了 PU 官方网页端与社区公开资料，在此致谢
 
 ## 许可证
