@@ -1,0 +1,8 @@
+PU++
+Copyright 2026 PU++ contributors
+
+This product includes software developed by third parties:
+
+- qrcodejs (https://github.com/davidshimjs/qrcodejs)
+  Copyright (c) 2015 davidshimjs
+  Licensed under the MIT License (embedded in pu-tool/index.html).

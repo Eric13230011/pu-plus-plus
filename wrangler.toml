@@ -1,0 +1,15 @@
+# PU++ 站点配置（Cloudflare Pages 直接上传 + Pages Functions + D1）
+# 部署前：
+#   1. 把 name 改成你的 Cloudflare Pages 项目名
+#   2. 运行 `npx wrangler d1 create pu-stats`，把 database_id 换成你自己的
+#   3. 统计后台密码用 Secret 设置：npx wrangler pages secret put ADMIN_PASSWORD --project-name=<你的项目名>
+# 详见 DEPLOY.md。
+
+name = "your-pages-project-name"
+pages_build_output_dir = "./pu-tool"
+compatibility_date = "2026-12-21"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pu-stats"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

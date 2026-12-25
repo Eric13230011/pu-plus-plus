@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6f4f0">
+<title>隐私政策 · PU++</title>
+<style>
+  :root{
+    --bg:#f6f4f0; --card:#fff; --ink:#22201d; --muted:#7a756d; --line:#e8e3da;
+    --accent:#f26b1d; --accent-soft:#fff1e7; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 85% -10%, #ffe6d2 0%, transparent 55%), var(--bg);
+    color:var(--ink); font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    min-height:100vh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2px 2px 20px;flex-wrap:wrap}
+  .brand{font-size:22px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .brand .dot{width:12px;height:12px;border-radius:4px;background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+  .back{color:var(--accent);text-decoration:none;font-size:13.5px;border-bottom:1px dotted currentColor}
+  .back:hover{border-bottom-style:solid}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px -18px rgba(34,32,29,.25);padding:24px 24px 20px}
+  h1{font-size:22px;margin:0 0 4px}
+  .meta{color:var(--muted);font-size:12.5px;margin:0 0 18px}
+  h2{font-size:16.5px;margin:24px 0 8px}
+  h2:first-of-type{margin-top:8px}
+  p,li{color:#3b3833}
+  ul{padding-left:20px;margin:8px 0}
+  li{margin:4px 0}
+  .note{background:var(--accent-soft);border:1px solid #f5d3ba;border-radius:12px;padding:12px 14px;color:#7d4a24;font-size:13.5px;margin:12px 0}
+  .muted{color:var(--muted);font-size:13px}
+  code{background:#f3f0ea;border-radius:5px;padding:1px 5px;font-size:12.5px}
+  a{color:var(--accent)}
+  .foot{color:#a09a91;font-size:12px;text-align:center;margin-top:22px;line-height:1.8}
+  @media (max-width:520px){
+    .wrap{padding:20px 14px 44px}
+    .card{padding:20px 16px 16px;border-radius:14px}
+    h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="dot"></span>PU++</div>
+    <a class="back" href="./">返回应用</a>
+  </div>
+
+  <div class="card">
+    <h1>隐私政策</h1>
+    <p class="meta">适用于 PU++ 网页版与 Android 应用 · 生效日期：2026 年 12 月 21 日 · 版本 1.5</p>
+
+    <div class="note">
+      本应用由个人开发者维护，<strong>不是 PU 口袋校园官方应用</strong>，与口袋校园及其运营方没有隶属或合作关系。活动数据、账号体系均来自官方接口，最终以 PU 官方 App 和网站为准。
+    </div>
+
+    <h2>1. 我们如何处理你的信息</h2>
+    <p>本应用不会把账号信息上传到任何第三方：账号密码只提交给 PU 官方接口 <code>apis.pocketuni.net</code>，活动、报名等业务请求也直接发往官方接口。Android 团队版另有少量匿名客户端统计（见下），只用于了解版本和系统兼容性。</p>
+    <ul>
+      <li><strong>登录信息：</strong>你输入的学号/手机号和密码只用于向官方登录接口发起请求，帮助完成身份验证。密码不会写入手机本地存储，不会被本应用记录或转发给开发者，页面也不会开启浏览器的表单/密码保存功能。扫码登录不输入、不读取密码，只使用官方接口返回的登录凭证。</li>
+      <li><strong>登录凭证：</strong>登录成功后拿到的 token 保存在本机 <code>localStorage</code>，用于下次打开网页或 App 时自动登录，不必反复输入账号密码。token 不会上传给开发者；退出登录后会立即清除。如果手机借给他人使用，请先退出登录。</li>
+      <li><strong>报名与取消报名：</strong>你在活动卡片上执行的报名、取消报名操作，会直接提交给 PU 官方接口，由官方系统处理。</li>
+      <li><strong>学时、学时构成与诚信值：</strong>登录后展示的统计数据来自官方个人中心和成绩接口，仅在页面内显示，不写入本地存储。</li>
+      <li><strong>签到二维码：</strong>为了在活动现场直接出示二维码，应用会把你从官方二维码页面看到的 UID 和登录学号保存在本机（<code>localStorage</code>），二维码在手机本地生成，不会上传到开发者服务器。二维码只显示给你面前的签到员扫描；应用不调用相机、不扫描他人二维码。</li>
+      <li><strong>本地偏好：</strong>学校选择、筛选条件、隐藏的活动、新手引导是否看过等设置保存在手机本地（<code>localStorage</code>），用于下次打开时恢复。它们不会上传，卸载应用即清除。</li>
+      <li><strong>活动数据缓存：</strong>为了让你再次打开时更快看到活动，活动详情（名称、时间、地点、学时、签到方式、报名人数，以及你是否已报名）会按学校和账号缓存在本机 <code>localStorage</code>，最多保留当前账号的一份，退出登录时立即清除。缓存不会上传给开发者，也不包含密码或登录 token。</li>
+      <li><strong>导出的 CSV：</strong>只有你主动点击「导出 CSV」时，才会把当前筛选结果写入手机的「下载/PU++」目录。文件保存在你本机，本应用不会上传。</li>
+      <li><strong>匿名客户端统计（仅 Android 团队版）：</strong>应用会在本机随机生成一个匿名设备 ID（不关联账号、学号、姓名或登录 token），并上报应用版本号、Android 版本与 ROM 类型/版本、接口请求次数和失败次数。统计只记录数量和版本/系统信息，不记录请求内容、活动信息、页面地址或账号，用于了解各版本使用情况、排查接口失败和改进兼容性。普通网页版和公开版不上报；卸载应用或清除应用数据后设备 ID 会重新生成。</li>
+    </ul>
+
+    <h2>2. 应用申请的权限</h2>
+    <ul>
+      <li><code>INTERNET</code>（访问网络）：加载页面、登录、读取活动列表、报名/取消、检查更新。这是应用唯一必需的常规权限。</li>
+      <li><code>REQUEST_INSTALL_PACKAGES</code>（安装应用）：仅用于应用内更新。只有你确认下载并再次确认安装后，系统安装器才会覆盖安装新版本。</li>
+    </ul>
+    <p>本应用<strong>不申请</strong>定位、相机、麦克风、通讯录、短信、通话记录、日历、身体传感器等权限，也不读取剪贴板。Android 10 及以上导出 CSV 使用系统媒体库写入「下载」目录，无需存储权限；Android 9 及以下会写入应用专属目录。</p>
+
+    <h2>3. 应用内更新</h2>
+    <p>应用启动时会不定期（约每 24 小时一次）或在你手动点击「检查更新」时，向官方站点请求一个版本清单文件，其中只有版本号、安装包地址、文件大小和校验值，不包含你的账号或设备信息。确认更新后，安装包从官方站点下载，并用 SHA-256 校验；校验通过才会调起系统安装器。安装过程由 Android 系统完成，覆盖安装不会清除你已有的本地设置。</p>
+
+    <h2>4. 第三方服务</h2>
+    <ul>
+      <li><strong>PU 口袋校园官方接口</strong>（<code>apis.pocketuni.net</code>）：提供登录、学校列表、活动、报名、个人统计等服务。你对这些接口的请求受口袋校园自身的用户协议和隐私政策约束。</li>
+      <li><strong>Cloudflare Pages</strong>：本应用的网页和更新安装包托管在 Cloudflare Pages 上。Cloudflare 可能按其隐私政策处理访问日志（如 IP 地址、浏览器标识、访问时间），用于内容分发和安全防护。本应用不接入任何第三方统计、广告或崩溃上报 SDK；Android 团队版的匿名客户端统计由我们自己的 Cloudflare Pages Functions + D1 数据库接收和保存，不经过第三方统计服务。</li>
+    </ul>
+
+    <h2>5. 数据安全</h2>
+    <p>网页与应用和官方接口之间使用 HTTPS 加密传输；密码不落盘，token 保存在本机用于免密登录。但任何网络传输和本地存储都无法保证绝对安全，请勿在公共设备上登录，也不要把带有 token 的链接发给他人。</p>
+
+    <h2>6. 未成年人</h2>
+    <p>本应用面向高校学生。若你未满 14 周岁，请在监护人知情并同意的情况下使用，或不要使用本应用。</p>
+
+    <h2>7. 你的选择</h2>
+    <ul>
+      <li>不登录也可以查看登录页和使用指南；登录后才能读取活动列表和报名。</li>
+      <li>随时可以在应用内退出登录，清除保存在本机的 token。</li>
+      <li>卸载应用会清除全部本地设置；网页版的本地设置可以在浏览器中清除站点数据。</li>
+      <li>团队版的匿名统计只含随机设备 ID、版本/系统信息和请求计数，不含任何账号信息，也没有关闭开关；如果不想参与，请使用普通网页版（不上报）或卸载团队版应用。</li>
+      <li>你可以停止使用本应用，这不影响你在 PU 官方 App 或网站上继续使用相关服务。</li>
+    </ul>
+
+    <h2>8. 政策更新与联系方式</h2>
+    <p>本政策可能随功能调整而更新，更新后会修改本页面的生效日期和版本号。继续使用即表示你接受更新后的政策。</p>
+    <p>如有疑问、意见或需要处理与本应用相关的数据问题，请通过项目仓库的 <a href="https://github.com/Eric13230011/pu-plus-plus/issues">Issue</a> 联系维护者。</p>
+
+    <p class="muted">本页面不收集访问者信息，也不使用 Cookie 或第三方统计脚本。</p>
+  </div>
+
+  <div class="foot">© 2026 PU++ 贡献者 · Apache-2.0 许可证 · 非 PU 官方应用</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# 本地构建环境/缓存
+.build/
+.wrangler/
+node_modules/
+*.log
+
+# 站点发布产物（APK、更新清单、上传包不入库）
+pu-tool-site.zip
+pu-tool/app/
+pu-tool/pu/
+*.apk
+
+# Android 构建产物与签名（严禁提交私钥、口令）
+android/build/
+android/dist/
+android/keystore.properties
+android/keystore-team.properties
+android/*.jks
+android/*.ks
+*.jks
+*.ks
+*.keystore
+keystore*.properties
+
+# 本地资料、参考资料与内部目录
+_tools/
+_incoming/
+_probe/
+_ref/
+android-team/
